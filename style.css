@@ -8,6 +8,7 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    padding: 10px;
     background-color: #121214;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
@@ -17,6 +18,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 20px;
+    width: 100%;
 }
 
 #status {
@@ -27,6 +29,7 @@ body {
     border-radius: 20px;
     color: #ffffff;
     transition: all 0.3s ease;
+    text-align: center;
 }
 
 #board {
@@ -39,6 +42,9 @@ body {
     border-radius: 16px;
     border: 2px solid #2f3640;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
 }
 
 .cell {
@@ -124,6 +130,7 @@ body {
     text-align: center;
     color: #fff;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    max-width: 85%;
 }
 
 .modal-content h2 {
@@ -146,4 +153,24 @@ body {
 #modal-btn:hover {
     background-color: #74b9ff;
     color: #111;
+}
+
+@media (max-width: 550px) {
+    #board {
+        grid-template-columns: repeat(7, 11vw);
+        grid-template-rows: repeat(6, 11vw);
+        gap: 6px;
+        padding: 10px;
+    }
+    .cell {
+        width: 11vw;
+        height: 11vw;
+    }
+    .game-container {
+        gap: 15px;
+    }
+    #status {
+        font-size: 16px;
+        padding: 6px 16px;
+    }
 }
