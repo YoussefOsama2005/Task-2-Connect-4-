@@ -5,6 +5,7 @@ const resetBtn = document.getElementById("reset-btn");
 const winnerModal = document.getElementById("winner-modal");
 const modalText = document.getElementById("modal-text");
 const modalBtn = document.getElementById("modal-btn");
+const modalContent = document.querySelector(".modal-content");
 
 const rows = 6;
 const cols = 7;
@@ -38,13 +39,15 @@ function playGame(clickedCol) {
                 statusText.textContent = `${currentPlayer === "red" ? "Red" : "Yellow"} Wins!`;
                 statusText.className = `${currentPlayer}-turn`;
                 modalText.textContent = `${currentPlayer === "red" ? "Red" : "Yellow"} Wins! 🎉`;
+                modalContent.className = `modal-content ${currentPlayer}-win`;
                 winnerModal.classList.remove("hidden");
                 gameOver = true;
                 break;
             } else if (checkDraw()) {
-                statusText.textContent = `Game Draw!`
-                statusText.className = ""
+                statusText.textContent = "Game Draw!";
+                statusText.className = "";
                 modalText.textContent = "It's a Draw! 🤝";
+                modalContent.className = "modal-content";
                 winnerModal.classList.remove("hidden");
                 gameOver = true;
                 break;
@@ -65,8 +68,8 @@ function playGame(clickedCol) {
 }
 
 drawBoard();
-statusText.textContent = "Red's Turn"
-statusText.className = "red-turn"
+statusText.textContent = "Red's Turn";
+statusText.className = "red-turn";
 
 board.addEventListener("click", function(e) {
     if (e.target.classList.contains("cell")) {
@@ -76,64 +79,63 @@ board.addEventListener("click", function(e) {
 });
 
 function getColor(r, c) {
-    let cell = document.querySelector(`.cell[data-row="${r}"][data-col="${c}"]`)
+    let cell = document.querySelector(`.cell[data-row="${r}"][data-col="${c}"]`);
     if (cell && cell.classList.contains("red")) return "red";
     if (cell && cell.classList.contains("yellow")) return "yellow";
     return null;
 }
 
 function checkWin() {
-    //horizontal
     for (let r = 1; r <= rows; r++) {
-        for (c = 1; c <= cols - 3; c++) {
-            let color = getColor(r, c)
+        for (let c = 1; c <= cols - 3; c++) {
+            let color = getColor(r, c);
             if (color &&
                 color === getColor(r, c + 1) &&
                 color === getColor(r, c + 2) &&
                 color === getColor(r, c + 3)
-            ) return true
+            ) return true;
         }
     }
-    // vertical(\)
+
     for (let r = 1; r <= rows - 3; r++) {
-        for (c = 1; c <= cols; c++) {
-            let color = getColor(r, c)
+        for (let c = 1; c <= cols; c++) {
+            let color = getColor(r, c);
             if (color &&
                 color === getColor(r + 1, c) &&
                 color === getColor(r + 2, c) &&
                 color === getColor(r + 3, c)
-            ) return true
+            ) return true;
         }
     }
-    //diagonal(\)
+
     for (let r = 1; r <= rows - 3; r++) {
-        for (c = 1; c <= cols - 3; c++) {
-            let color = getColor(r, c)
+        for (let c = 1; c <= cols - 3; c++) {
+            let color = getColor(r, c);
             if (color &&
                 color === getColor(r + 1, c + 1) &&
                 color === getColor(r + 2, c + 2) &&
                 color === getColor(r + 3, c + 3)
-            ) return true
+            ) return true;
         }
     }
-    //diagonal(/)
+
     for (let r = 4; r <= rows; r++) {
-        for (c = 1; c <= cols - 3; c++) {
-            let color = getColor(r, c)
+        for (let c = 1; c <= cols - 3; c++) {
+            let color = getColor(r, c);
             if (color &&
                 color === getColor(r - 1, c + 1) &&
                 color === getColor(r - 2, c + 2) &&
                 color === getColor(r - 3, c + 3)
-            ) return true
+            ) return true;
         }
     }
     return false;
 }
 
 function checkDraw() {
-    const allCells = document.querySelectorAll(".cell")
+    const allCells = document.querySelectorAll(".cell");
     for (let i = 0; i < allCells.length; i++) {
-        let cell = allCells[i]
+        let cell = allCells[i];
         if (!cell.classList.contains("red") && !cell.classList.contains("yellow")) {
             return false;
         }
@@ -142,15 +144,17 @@ function checkDraw() {
 }
 
 function resetGame() {
-    currentPlayer = "red"
+    currentPlayer = "red";
     gameOver = false;
-    statusText.textContent = "Red's Turn"
-    statusText.className = "red-turn"
+    statusText.textContent = "Red's Turn";
+    statusText.className = "red-turn";
     drawBoard();
 }
-resetBtn.addEventListener("click", resetGame)
+
+resetBtn.addEventListener("click", resetGame);
 
 modalBtn.addEventListener("click", function() {
     winnerModal.classList.add("hidden");
+    modalContent.className = "modal-content";
     resetGame();
 });
